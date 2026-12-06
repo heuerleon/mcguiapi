@@ -1,7 +1,9 @@
 package de.leonheuer.mcguiapi.utils;
 
 import net.kyori.adventure.text.Component;
-import org.bukkit.ChatColor;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.inventory.ItemFlag;
@@ -17,6 +19,9 @@ import java.util.List;
  */
 @SuppressWarnings({"unused", "UnusedReturnValue"})
 public class ItemBuilder {
+
+    private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacyAmpersand();
+    private static final MiniMessage MINI = MiniMessage.miniMessage();
 
     private final ItemStack itemStack;
 
@@ -60,29 +65,79 @@ public class ItemBuilder {
     }
 
     /**
-     * Sets the name of the item.
+     * Sets the name of the item. Legacy ampersand colour codes (e.g. {@code &a}) are supported.
+     * Italics are disabled unless explicitly requested via {@code &o}.
      * @param name The name
      * @return The item builder instance
      */
     public ItemBuilder name(String name) {
-        itemStack.editMeta(meta -> meta.displayName(Component.text(
-                ChatColor.translateAlternateColorCodes('&', name)
-        )));
+        return name(LEGACY.deserialize(name));
+    }
+
+    /**
+     * Sets the name of the item. Italics are disabled unless explicitly set on the component.
+     * @param name The name component
+     * @return The item builder instance
+     */
+    public ItemBuilder name(Component name) {
+        Component component = noItalic(name);
+        itemStack.editMeta(meta -> meta.displayName(component));
         return this;
     }
 
     /**
-     * Sets the description of the item
+     * Sets the name of the item from a MiniMessage string (e.g. {@code <red>Name}).
+     * @param name The MiniMessage formatted name
+     * @return The item builder instance
+     */
+    public ItemBuilder nameMini(String name) {
+        return name(MINI.deserialize(name));
+    }
+
+    /**
+     * Sets the description of the item. Legacy ampersand colour codes are supported.
      * @param description The lines to set as description
      * @return The item builder instance
      */
     public ItemBuilder description(String... description) {
-        List<Component> lore = Arrays.stream(description)
-                .map(line -> (Component) Component.text(
-                        ChatColor.translateAlternateColorCodes('&', line)
-                )).toList();
+        return description(Arrays.stream(description)
+                .map(line -> (Component) LEGACY.deserialize(line))
+                .toList());
+    }
+
+    /**
+     * Sets the description of the item. Italics are disabled unless explicitly set on a line.
+     * @param description The lines to set as description
+     * @return The item builder instance
+     */
+    public ItemBuilder description(Component... description) {
+        return description(Arrays.asList(description));
+    }
+
+    /**
+     * Sets the description of the item. Italics are disabled unless explicitly set on a line.
+     * @param description The lines to set as description
+     * @return The item builder instance
+     */
+    public ItemBuilder description(List<? extends Component> description) {
+        List<Component> lore = description.stream().map(ItemBuilder::noItalic).toList();
         itemStack.editMeta(meta -> meta.lore(lore));
         return this;
+    }
+
+    /**
+     * Sets the description of the item from MiniMessage strings.
+     * @param description The MiniMessage formatted lines
+     * @return The item builder instance
+     */
+    public ItemBuilder descriptionMini(String... description) {
+        return description(Arrays.stream(description)
+                .map(line -> (Component) MINI.deserialize(line))
+                .toList());
+    }
+
+    private static Component noItalic(Component component) {
+        return component.decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE);
     }
 
     /**

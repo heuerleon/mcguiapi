@@ -4,6 +4,7 @@ import de.leonheuer.mcguiapi.enums.CloseCause;
 import de.leonheuer.mcguiapi.exceptions.ForbiddenRowAmountException;
 import de.leonheuer.mcguiapi.utils.GUIUtils;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -47,10 +48,15 @@ public class GUI {
 
     // use GUIFactory to create a new GUI
     protected GUI(int rows, @NotNull String title) throws ForbiddenRowAmountException {
+        this(rows, LegacyComponentSerializer.legacyAmpersand().deserialize(title));
+    }
+
+    // use GUIFactory to create a new GUI
+    protected GUI(int rows, @NotNull Component title) throws ForbiddenRowAmountException {
         if (rows < 1 || rows > 6) {
             throw new ForbiddenRowAmountException("Only 1 to 6 rows are allowed, but " + rows + " rows were given.");
         }
-        inv = Bukkit.createInventory(null, rows * 9, Component.text(title));
+        inv = Bukkit.createInventory(null, rows * 9, title);
     }
 
     /**
