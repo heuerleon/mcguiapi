@@ -1,12 +1,29 @@
+<h1 align="center">
+  MC GUI API
+</h1>
+
+<div align="center">
+
 [![JitPack](https://jitpack.io/v/heuerleon/mcguiapi.svg)](https://jitpack.io/#heuerleon/mcguiapi)
-![License](https://img.shields.io:/github/license/heuerleon/mcguiapi)
 [![CodeQL](https://github.com/heuerleon/mcguiapi/actions/workflows/codeql-analysis.yml/badge.svg?branch=main)](https://github.com/heuerleon/mcguiapi/actions/workflows/codeql-analysis.yml)
 [![Build](https://github.com/heuerleon/mcguiapi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/heuerleon/mcguiapi/actions/workflows/build.yml)
 [![pages-build-deployment](https://github.com/heuerleon/mcguiapi/actions/workflows/pages/pages-build-deployment/badge.svg?branch=gh-pages)](https://github.com/heuerleon/mcguiapi/actions/workflows/pages/pages-build-deployment)
-# MC GUI API
+[![License](https://img.shields.io:/github/license/heuerleon/mcguiapi)](LICENSE)
+
+[![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=fff)](https://openjdk.org/)
+[![Gradle](https://img.shields.io/badge/Gradle-02303A?logo=gradle&logoColor=fff)](https://github.com/gradle/gradle)
+
+<p align="center">
+
+[Wiki](https://github.com/heuerleon/mcguiapi/wiki) •
+[Docs](https://heuerleon.github.io/mcguiapi/)
+
+</p>
+
+</div>
+
+## About
 MC GUI API is an API for creating graphical user interfaces using inventories in minecraft.
-- [Wiki](https://github.com/heuerleon/mcguiapi/wiki)
-- [Docs](https://heuerleon.github.io/mcguiapi/)
 
 ## Adding MC GUI API to your dependencies
 If you use Maven:
