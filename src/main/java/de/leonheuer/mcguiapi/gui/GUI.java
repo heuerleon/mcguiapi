@@ -313,8 +313,8 @@ public class GUI implements InventoryHolder {
      * @return The current GUI instance
      */
     public GUI formatPattern(@NotNull GUIPattern pattern) {
-        int index = pattern.getIndex();
-        for (String line : pattern.getLines()) {
+        int index = pattern.index();
+        for (String line : pattern.lines()) {
             int pos = 0;
             for (char c : line.toCharArray()) {
                 if (index > inv.getSize() - 1) {
@@ -323,13 +323,14 @@ public class GUI implements InventoryHolder {
                 if (pos > 8) {
                     break;
                 }
-                if (pattern.getPatternItems().containsKey(c)) {
-                    setItem(index, pattern.getPatternItems().get(c), false);
+                ItemStack item = pattern.patternItems().get(c);
+                if (item != null) {
+                    setItem(index, item, false);
                 }
                 index++;
                 pos++;
             }
-            index = index + 9 - pos; // skip missing pattern characters for the line
+            index += 9 - pos; // skip missing pattern characters for the line
         }
         return this;
     }
