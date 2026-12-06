@@ -7,7 +7,7 @@
 [![JitPack](https://jitpack.io/v/heuerleon/mcguiapi.svg)](https://jitpack.io/#heuerleon/mcguiapi)
 [![CodeQL](https://github.com/heuerleon/mcguiapi/actions/workflows/codeql-analysis.yml/badge.svg?branch=main)](https://github.com/heuerleon/mcguiapi/actions/workflows/codeql-analysis.yml)
 [![Build](https://github.com/heuerleon/mcguiapi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/heuerleon/mcguiapi/actions/workflows/build.yml)
-[![pages-build-deployment](https://github.com/heuerleon/mcguiapi/actions/workflows/pages/pages-build-deployment/badge.svg?branch=gh-pages)](https://github.com/heuerleon/mcguiapi/actions/workflows/pages/pages-build-deployment)
+[![Javadoc](https://github.com/heuerleon/mcguiapi/actions/workflows/gh-pages.yml/badge.svg)](https://github.com/heuerleon/mcguiapi/actions/workflows/gh-pages.yml)
 [![License](https://img.shields.io:/github/license/heuerleon/mcguiapi)](LICENSE)
 
 [![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=fff)](https://openjdk.org/)

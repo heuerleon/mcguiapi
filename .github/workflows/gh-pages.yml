@@ -3,6 +3,15 @@ name: Publish Javadoc
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,11 +25,19 @@ jobs:
           distribution: 'temurin'
           cache: gradle
       - name: Build
-        env:
-          GITHUB_TOKEN: ${{ secrets.ACCESS_TOKEN }}
         run: ./gradlew build
-      - name: Publish to GitHub Pages
-        uses: tsunematsu21/actions-publish-gh-pages@v1.0.2
+      - name: Upload Javadoc
+        uses: actions/upload-pages-artifact@v3
         with:
-          dir: build/docs/javadoc
-          token: ${{ secrets.ACCESS_TOKEN }}
+          path: build/docs/javadoc
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
