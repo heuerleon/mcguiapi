@@ -54,27 +54,6 @@ public class GUI {
         inv = Bukkit.createInventory(null, rows.slots(), title);
     }
 
-    // use GUIFactory to create a new GUI
-    protected GUI(int rows) throws ForbiddenRowAmountException {
-        if (rows < 1 || rows > 6) {
-            throw new ForbiddenRowAmountException("Only 1 to 6 rows are allowed, but " + rows + " rows were given.");
-        }
-        inv = Bukkit.createInventory(null, rows * 9);
-    }
-
-    // use GUIFactory to create a new GUI
-    protected GUI(int rows, @NotNull String title) throws ForbiddenRowAmountException {
-        this(rows, LegacyComponentSerializer.legacyAmpersand().deserialize(title));
-    }
-
-    // use GUIFactory to create a new GUI
-    protected GUI(int rows, @NotNull Component title) throws ForbiddenRowAmountException {
-        if (rows < 1 || rows > 6) {
-            throw new ForbiddenRowAmountException("Only 1 to 6 rows are allowed, but " + rows + " rows were given.");
-        }
-        inv = Bukkit.createInventory(null, rows * 9, title);
-    }
-
     /**
      * Sets an item at the given slot and registers an action to be executed when the item is clicked.
      * Also sets whether the item can be stolen, i.e. taken out of the GUI.

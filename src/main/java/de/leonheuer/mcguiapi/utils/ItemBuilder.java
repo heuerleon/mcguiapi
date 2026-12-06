@@ -166,12 +166,7 @@ public class ItemBuilder {
      * @return The item builder instance
      */
     public ItemBuilder glowing() {
-        if (itemStack.getType() == Material.FISHING_ROD) {
-            enchant(Enchantment.DEPTH_STRIDER, 1);
-        } else {
-            enchant(Enchantment.LURE, 1);
-        }
-        addFlags(ItemFlag.HIDE_ENCHANTS);
+        itemStack.editMeta(meta -> meta.setEnchantmentGlintOverride(true));
         return this;
     }
 
