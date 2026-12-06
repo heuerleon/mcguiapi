@@ -11,14 +11,18 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -29,19 +33,19 @@ import java.util.function.Consumer;
  * It can be shown to any player and handles every annoying part about creating GUIs in minecraft.
  */
 @SuppressWarnings("unused")
-public class GUI {
+public class GUI implements InventoryHolder {
 
     private final Inventory inv;
     private final HashMap<Integer, Consumer<InventoryClickEvent>> clickActions = new HashMap<>();
     private final EnumMap<CloseCause, BiConsumer<Event, Player>> closeActions = new EnumMap<>(CloseCause.class);
-    private final List<Player> viewers = new ArrayList<>();
-    private final List<Integer> unStealableSlots = new ArrayList<>();
+    private final Set<UUID> viewers = new HashSet<>();
+    private final Set<Integer> unStealableSlots = new HashSet<>();
     private Consumer<InventoryClickEvent> defaultClickAction = null;
     private Consumer<Event> defaultCloseAction = null;
 
     // use GUIFactory to create a new GUI
     protected GUI(@NotNull GUIRows rows) {
-        inv = Bukkit.createInventory(null, rows.slots());
+        inv = Bukkit.createInventory(this, rows.slots());
     }
 
     // use GUIFactory to create a new GUI
@@ -51,7 +55,7 @@ public class GUI {
 
     // use GUIFactory to create a new GUI
     protected GUI(@NotNull GUIRows rows, @NotNull Component title) {
-        inv = Bukkit.createInventory(null, rows.slots(), title);
+        inv = Bukkit.createInventory(this, rows.slots(), title);
     }
 
     /**
@@ -339,6 +343,8 @@ public class GUI {
         clickActions.clear();
         closeActions.clear();
         unStealableSlots.clear();
+        defaultClickAction = null;
+        defaultCloseAction = null;
         return this;
     }
 
@@ -347,8 +353,9 @@ public class GUI {
      * @param player The player to show the GUI to
      */
     public void show(@NotNull Player player) {
-        player.openInventory(inv);
-        viewers.add(player);
+        if (player.openInventory(inv) != null) {
+            viewers.add(player.getUniqueId());
+        }
     }
 
     /**
@@ -357,11 +364,16 @@ public class GUI {
      */
     @NotNull
     public List<Player> getViewersList() {
-        return viewers.stream().toList();
+        return viewers.stream().map(Bukkit::getPlayer).filter(Objects::nonNull).toList();
     }
 
-    // for internal use only
-    protected Inventory getInv() {
+    /**
+     * The inventory backing this GUI.
+     * @return The inventory
+     */
+    @NotNull
+    @Override
+    public Inventory getInventory() {
         return inv;
     }
 
@@ -376,12 +388,12 @@ public class GUI {
     }
 
     // for internal use only
-    protected List<Player> getViewers() {
+    protected Set<UUID> getViewers() {
         return viewers;
     }
 
     // for internal use only
-    protected List<Integer> getUnStealableSlots() {
+    protected Set<Integer> getUnStealableSlots() {
         return unStealableSlots;
     }
 

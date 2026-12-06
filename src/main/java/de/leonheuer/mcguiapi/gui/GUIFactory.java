@@ -6,19 +6,29 @@ import net.kyori.adventure.text.Component;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
+
 /**
- * Class that can create new GUIs and register their listeners to a Minecraft Plugin.
- * It is necessary for creating GUIs because every GUI needs their own listener.
- * Since the GUI API is not a standalone plugin that can register listeners to itself, there must be another plugin
- * given to register the listeners to.
+ * Class that creates new GUIs and registers a shared GUI listener to a Minecraft Plugin.
+ * Since the GUI API is not a standalone plugin that can register listeners to itself, there must
+ * be another plugin given to register the listener to. The listener is registered once per plugin.
  */
 @SuppressWarnings("unused")
 public class GUIFactory {
+
+    private static final Set<JavaPlugin> REGISTERED = Collections.newSetFromMap(new WeakHashMap<>());
 
     private final JavaPlugin plugin;
 
     public GUIFactory(@NotNull JavaPlugin plugin) {
         this.plugin = plugin;
+        synchronized (REGISTERED) {
+            if (REGISTERED.add(plugin)) {
+                plugin.getServer().getPluginManager().registerEvents(new GUIListener(), plugin);
+            }
+        }
     }
 
     /**
@@ -29,7 +39,6 @@ public class GUIFactory {
     @NotNull
     public GUI createGUI(GUIRows rows) {
         GUI gui = new GUI(rows);
-        plugin.getServer().getPluginManager().registerEvents(new GUIListener(gui), plugin);
         return gui;
     }
 
@@ -42,7 +51,6 @@ public class GUIFactory {
     @NotNull
     public GUI createGUI(GUIRows rows, @NotNull String title) {
         GUI gui = new GUI(rows, title);
-        plugin.getServer().getPluginManager().registerEvents(new GUIListener(gui), plugin);
         return gui;
     }
 
@@ -55,7 +63,6 @@ public class GUIFactory {
     @NotNull
     public GUI createGUI(GUIRows rows, @NotNull Component title) {
         GUI gui = new GUI(rows, title);
-        plugin.getServer().getPluginManager().registerEvents(new GUIListener(gui), plugin);
         return gui;
     }
 
