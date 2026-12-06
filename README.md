@@ -1,8 +1,8 @@
 [![JitPack](https://jitpack.io/v/heuerleon/mcguiapi.svg)](https://jitpack.io/#heuerleon/mcguiapi)
 ![License](https://img.shields.io:/github/license/heuerleon/mcguiapi)
-[![CodeQL](https://github.com/heuerleon/mcguiapi/actions/workflows/codeql-analysis.yml/badge.svg?branch=master)](https://github.com/heuerleon/mcguiapi/actions/workflows/codeql-analysis.yml)
-[![Build](https://github.com/heuerleon/mcguiapi/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/heuerleon/mcguiapi/actions/workflows/build.yml)
-[![pages-build-deployment](https://github.com/heuerleon/mcguiapi/actions/workflows/pages/pages-build-deployment/badge.svg?branch=master)](https://github.com/heuerleon/mcguiapi/actions/workflows/pages/pages-build-deployment)
+[![CodeQL](https://github.com/heuerleon/mcguiapi/actions/workflows/codeql-analysis.yml/badge.svg?branch=main)](https://github.com/heuerleon/mcguiapi/actions/workflows/codeql-analysis.yml)
+[![Build](https://github.com/heuerleon/mcguiapi/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/heuerleon/mcguiapi/actions/workflows/build.yml)
+[![pages-build-deployment](https://github.com/heuerleon/mcguiapi/actions/workflows/pages/pages-build-deployment/badge.svg?branch=gh-pages)](https://github.com/heuerleon/mcguiapi/actions/workflows/pages/pages-build-deployment)
 # MC GUI API
 MC GUI API is an API for creating graphical user interfaces using inventories in minecraft.
 - [Wiki](https://github.com/heuerleon/mcguiapi/wiki)
