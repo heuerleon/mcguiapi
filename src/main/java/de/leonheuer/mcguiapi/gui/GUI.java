@@ -1,6 +1,7 @@
 package de.leonheuer.mcguiapi.gui;
 
 import de.leonheuer.mcguiapi.enums.CloseCause;
+import de.leonheuer.mcguiapi.enums.GUIRows;
 import de.leonheuer.mcguiapi.exceptions.ForbiddenRowAmountException;
 import de.leonheuer.mcguiapi.utils.GUIUtils;
 import net.kyori.adventure.text.Component;
@@ -37,6 +38,21 @@ public class GUI {
     private final List<Integer> unStealableSlots = new ArrayList<>();
     private Consumer<InventoryClickEvent> defaultClickAction = null;
     private Consumer<Event> defaultCloseAction = null;
+
+    // use GUIFactory to create a new GUI
+    protected GUI(@NotNull GUIRows rows) {
+        inv = Bukkit.createInventory(null, rows.slots());
+    }
+
+    // use GUIFactory to create a new GUI
+    protected GUI(@NotNull GUIRows rows, @NotNull String title) {
+        this(rows, LegacyComponentSerializer.legacyAmpersand().deserialize(title));
+    }
+
+    // use GUIFactory to create a new GUI
+    protected GUI(@NotNull GUIRows rows, @NotNull Component title) {
+        inv = Bukkit.createInventory(null, rows.slots(), title);
+    }
 
     // use GUIFactory to create a new GUI
     protected GUI(int rows) throws ForbiddenRowAmountException {
